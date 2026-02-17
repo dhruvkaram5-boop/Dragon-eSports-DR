@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon eSports | Compete. Conquer. Become a Champion.</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --accent-orange: #ff6600;
+            --dark-blue: #05051a;
+            --pure-black: #000000;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --neon-glow: 0 0 15px rgba(255, 0, 0, 0.7);
+            --orange-glow: 0 0 15px rgba(255, 102, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--pure-black) 0%, var(--dark-blue) 50%, var(--pure-black) 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--pure-black); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 10px; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrap {
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-red);
+            box-shadow: var(--neon-glow);
+            animation: logoPulse 2s infinite ease-in-out;
+            object-fit: cover;
+            background: #000;
+        }
+
+        @keyframes logoPulse {
+            0% { transform: scale(1); box-shadow: 0 0 10px var(--primary-red); }
+            50% { transform: scale(1.05); box-shadow: 0 0 25px var(--accent-orange); }
+            100% { transform: scale(1); box-shadow: 0 0 10px var(--primary-red); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--primary-red);
+            text-shadow: var(--neon-glow);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh; /* Increased height */
+            background: url('https://i.ibb.co/zVHzb8Z2/images-4.jpg') no-repeat center top;
+            background-size: cover;
+            display: flex;
+            align-items: flex-end; /* Show text at bottom to avoid covering characters */
+            justify-content: center;
+            padding-bottom: 80px;
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--primary-red), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* --- Download Section (Updated Background) --- */
+        .download-section {
+            position: relative;
+            padding: 120px 0;
+            background: url('https://i.ibb.co/whH2ytJw/images-5.jpg') no-repeat center center;
+            background-size: cover;
+            text-align: center;
+            border-top: 2px solid var(--primary-red);
+            border-bottom: 2px solid var(--primary-red);
+        }
+
+        .download-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+        }
+
+        .download-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .btn-download {
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-orange));
+            color: #fff;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: var(--neon-glow);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--accent-orange);
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Loading Bar */
+        .progress-box {
+            display: none;
+            max-width: 400px;
+            margin: 30px auto 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-red), var(--accent-orange));
+            box-shadow: 0 0 10px var(--primary-red);
+            transition: width 0.1s linear;
+        }
+
+        .loading-status {
+            margin-top: 10px;
+            font-weight: 600;
+            color: var(--accent-orange);
+        }
+
+        .instruction {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* --- Features --- */
+        .features { padding: 100px 0; }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            background: rgba(255, 0, 0, 0.05);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            text-shadow: var(--neon-glow);
+        }
+
+        /* --- Screenshots (No Cropping) --- */
+        .screenshots { padding: 100px 0; background: rgba(0,0,0,0.3); }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .ss-card {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ss-card img {
+            width: 100%;
+            height: auto; /* Maintain aspect ratio - No Cropping */
+            display: block;
+            transition: 0.5s;
+        }
+
+        .ss-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Modal --- */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            border: 2px solid var(--primary-red);
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px; right: 30px;
+            color: #fff; font-size: 2.5rem; cursor: pointer;
+        }
+
+        /* --- Stats --- */
+        .stats {
+            padding: 60px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: var(--glass);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--primary-red);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .stat-item p { text-transform: uppercase; letter-spacing: 2px; color: #888; }
+
+        /* --- Support Section --- */
+        .support-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .btn-whatsapp {
+            background: transparent;
+            border: 2px solid var(--primary-red);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.4s;
+            box-shadow: var(--neon-glow);
+            margin-top: 20px;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--primary-red);
+            box-shadow: 0 0 25px var(--primary-red);
+        }
+
+        /* --- Floating WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--pure-black);
+            color: #fff;
+            border: 2px solid var(--primary-red);
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            box-shadow: var(--neon-glow);
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); box-shadow: 0 0 10px var(--primary-red); }
+            50% { transform: scale(1.05); box-shadow: 0 0 25px var(--accent-orange); }
+            100% { transform: scale(1); box-shadow: 0 0 10px var(--primary-red); }
+        }
+
+        /* --- Legal Sections --- */
+        .legal { padding: 80px 0; }
+        .legal-box {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-red);
+        }
+
+        .legal-box h3 { color: var(--primary-red); margin-bottom: 15px; }
+        .legal-box p, .legal-box li { color: #bbb; font-size: 0.9rem; margin-bottom: 10px; }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            background: #000;
+        }
+
+        .social-icons { margin-bottom: 20px; }
+        .social-icons a { color: #fff; font-size: 1.5rem; margin: 0 15px; transition: 0.3s; }
+        .social-icons a:hover { color: var(--primary-red); }
+
+        .back-to-top {
+            margin-top: 20px;
+            cursor: pointer;
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .stat-item h3 { font-size: 2rem; }
+            nav ul { gap: 10px; flex-wrap: wrap; }
+            nav a { font-size: 0.7rem; }
+            .whatsapp-float { padding: 10px 15px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779824832940" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-wrap">
+                <img src="https://i.ibb.co/hxGfgFrN/file-00000000a8c072099e4cd69cc7e32e0d.png" alt="Dragon eSports Logo" class="main-logo">
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#screenshots">Screenshots</a></li>
+                        <li><a href="#download">Download</a></li>
+                        <li><a href="#privacy">Privacy</a></li>
+                        <li><a href="#terms">Terms</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="reveal">Dragon eSports</h1>
+            <p class="reveal">Master your skills. Join pro tournaments. Win massive rewards. The battlefield is waiting for you.</p>
+        </div>
+    </section>
+
+    <section class="download-section" id="download">
+        <div class="download-overlay"></div>
+        <div class="container download-content">
+            <h2 class="section-title reveal">Download Dragon eSports Now</h2>
+            <button class="btn-download reveal" id="downloadBtn" onclick="startDownload(event)">
+                <i class="fas fa-download"></i> Download APK Now
+            </button>
+            
+            <div class="progress-box" id="progressBox">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="loading-status" id="statusText">Preparing Secure Download... 0%</div>
+            </div>
+            
+            <p class="instruction">Enable "Install from Unknown Sources" in your device settings before installing.</p>
+        </div>
+    </section>
+
+    <section class="stats container reveal">
+        <div class="stat-item">
+            <h3 data-target="30000">0</h3>
+            <p>Downloads</p>
+        </div>
+        <div class="stat-item">
+            <h3>4.7</h3>
+            <p>User Rating</p>
+        </div>
+        <div class="stat-item">
+            <h3 data-target="10000">0</h3>
+            <p>Active Players</p>
+        </div>
+    </section>
+
+    <section class="features container" id="features">
+        <h2 class="section-title reveal">Game Features</h2>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <i class="fas fa-trophy"></i>
+                <h3>Daily eSports</h3>
+                <p>Register for tournaments every hour and compete for glory against the best.</p>
+            </div>
+            <div class="feature-card reveal">
+                <i class="fas fa-bolt"></i>
+                <h3>Smooth UI</h3>
+                <p>High-performance interface optimized for all Android devices.</p>
+            </div>
+            <div class="feature-card reveal">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Matches</h3>
+                <p>Advanced anti-cheat protection ensuring fair competition for everyone.</p>
+            </div>
+            <div class="feature-card reveal">
+                <i class="fas fa-wallet"></i>
+                <h3>Instant Rewards</h3>
+                <p>Automated payment system for immediate withdrawal of your tournament prizes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <h2 class="section-title reveal">In-Game & App Preview</h2>
+            <div class="screenshot-grid">
+                <div class="ss-card reveal" onclick="openModal(this)">
+                    <img src="https://i.ibb.co/gZDhNv8t/Screenshot-2026-02-13-21-30-47-147-com-mycomapny-dragondr.jpg" alt="Dragon eSports Screen 1">
+                </div>
+                <div class="ss-card reveal" onclick="openModal(this)">
+                    <img src="https://i.ibb.co/s9smnvHw/Screenshot-2026-02-13-21-31-08-090-com-mycomapny-dragondr.jpg" alt="Dragon eSports Screen 2">
+                </div>
+                <div class="ss-card reveal" onclick="openModal(this)">
+                    <img src="https://i.ibb.co/PGyQZf6p/BOo35ul3-garenafreefiremax-1-1.jpg" alt="Dragon eSports Screen 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="support-section container reveal">
+        <h2 class="section-title">Need Help or Support?</h2>
+        <p>Our dedicated support team is available 24/7 to help with any queries or issues.</p>
+        <a href="https://wa.me/9779824832940" target="_blank" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Contact Support on WhatsApp
+        </a>
+    </section>
+
+    <section class="legal container">
+        <div id="privacy" class="legal-box reveal">
+            <h3>Privacy Policy</h3>
+            <p>Your privacy is our priority. We respect user privacy and do not collect personal data without permission. Limited device information may be collected solely for app performance and optimization. We never sell or share user data. Data is used only for improving the app experience.</p>
+        </div>
+        <div id="terms" class="legal-box reveal">
+            <h3>Terms & Conditions</h3>
+            <ul>
+                <li>Users must be 13+ years old to participate in tournaments.</li>
+                <li>Cheating, hacking, or exploiting bugs will result in a permanent ban.</li>
+                <li>No abusive behavior or harassment towards other players.</li>
+                <li>We reserve the right to suspend accounts violating these rules.</li>
+                <li>By downloading the APK, you agree to these terms.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>Contact: support@dragonesports.com</p>
+        <p>&copy; 2026 Dragon eSports. All Rights Reserved.</p>
+        <div class="back-to-top" onclick="window.scrollTo(0,0)">Back to Top <i class="fas fa-arrow-up"></i></div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" src="" alt="">
+    </div>
+
+    <script>
+        // --- Scroll Reveal ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Initial check
+
+        // --- Stats Counter ---
+        const stats = document.querySelectorAll('.stat-item h3[data-target]');
+        stats.forEach(stat => {
+            const updateCount = () => {
+                const target = +stat.getAttribute('data-target');
+                const count = +stat.innerText.replace('+', '');
+                const speed = 200;
+                const inc = target / speed;
+                if (count < target) {
+                    stat.innerText = Math.ceil(count + inc) + "+";
+                    setTimeout(updateCount, 10);
+                } else {
+                    stat.innerText = target.toLocaleString() + "+";
+                }
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting) updateCount();
+            });
+            observer.observe(stat);
+        });
+
+        // --- Download Logic ---
+        function startDownload(event) {
+            const btn = document.getElementById('downloadBtn');
+            const progressBox = document.getElementById('progressBox');
+            const progressFill = document.getElementById('progressFill');
+            const statusText = document.getElementById('statusText');
+            const downloadLink = "https://www.mediafire.com/file/x0cuynrhs3meuij/Dragon_eSports_.apk/file";
+
+            // Ripple Effect
+            let x = event.clientX - event.target.offsetLeft;
+            let y = event.clientY - event.target.offsetTop;
+            let ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            btn.appendChild(ripple);
+            setTimeout(() => { ripple.remove(); }, 600);
+
+            // Hide btn, show loading
+            btn.style.display = 'none';
+            progressBox.style.display = 'block';
+
+            let width = 0;
+            let loading = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(loading);
+                    statusText.innerText = "Secure Download Starting...";
+                    setTimeout(() => {
+                        window.location.href = downloadLink;
+                    }, 500);
+                } else {
+                    width++;
+                    progressFill.style.width = width + '%';
+                    statusText.innerText = "Preparing Secure Download... " + width + "%";
+                }
+            }, 30); // 3 seconds (30ms * 100)
+        }
+
+        // --- Modal Logic ---
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modalImg');
+
+        function openModal(element) {
+            modal.style.display = "flex";
+            modalImg.src = element.querySelector('img').src;
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+    </script>
+</body>
+</html>
